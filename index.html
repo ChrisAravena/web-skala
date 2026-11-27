@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKALA Ingeniería y Construcción | Talca, Región del Maule</title>
+<meta name="description" content="Empresa constructora de Talca. Remodelaciones, habilitaciones, obra gruesa, terminaciones, instalaciones sanitarias y presupuestos con análisis de precios unitarios.">
+<meta property="og:title" content="SKALA Ingeniería y Construcción">
+<meta property="og:description" content="Empresa constructora de Talca, Región del Maule.">
+<meta property="og:image" content="https://skalaconstrucciones.cl/img/logo.png">
+<meta property="og:url" content="https://skalaconstrucciones.cl/">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2f3545;
+    --navy-2: #252a37;
+    --rust: #a9553a;
+    --rust-2: #8f4630;
+    --gray: #98989c;
+    --paper: #f6f4f1;
+    --line: #e3dfd9;
+    --text: #2f3545;
+    --muted: #5d6270;
+    --max: 1160px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Poppins", system-ui, sans-serif; color: var(--text); background: #fff; line-height: 1.6; font-size: 16px; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .nav img { height: 44px; width: auto; }
+  .nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav a { text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--rust); }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background .2s, color .2s; }
+  .btn-rust { background: var(--rust); color: #fff !important; }
+  .btn-rust:hover { background: var(--rust-2); }
+  .btn-line { border: 1.5px solid currentColor; }
+  .btn-line:hover { background: #fff; color: var(--navy) !important; }
+  .menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; }
+
+  /* Hero */
+  .hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-top: 96px; padding-bottom: 104px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 13px; font-weight: 500; color: #d9a48f; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; font-weight: 600; margin-bottom: 22px; }
+  .hero p.lead { font-size: 18px; color: #c9ccd4; max-width: 560px; margin-bottom: 34px; font-weight: 300; }
+  .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .actions .btn-line { color: #fff; }
+  .hero-mark { position: relative; height: 380px; }
+  .hero-mark span { position: absolute; display: block; }
+  .m1 { right: 0; top: 0; width: 72%; height: 72%; border-top: 34px solid #4a5163; border-right: 34px solid #4a5163; }
+  .m2 { left: 6%; bottom: 0; width: 70%; height: 66%; border-bottom: 34px solid var(--rust); border-left: 34px solid var(--rust); }
+  .m3 { left: 30%; top: 30%; width: 44%; height: 40%; border-right: 34px solid var(--rust); border-bottom: 34px solid var(--rust); opacity: .85; }
+  .m4 { left: 0; top: 18%; width: 22%; height: 22%; border-top: 34px solid var(--gray); border-left: 34px solid var(--gray); }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .section-head { max-width: 680px; margin-bottom: 52px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.2; font-weight: 600; margin-bottom: 14px; }
+  .section-head p { color: var(--muted); font-size: 17px; }
+  .kicker { display: inline-block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--rust); font-weight: 600; margin-bottom: 12px; }
+
+  /* Services */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .card { background: #fff; padding: 34px 30px 36px; }
+  .card .num { font-size: 13px; color: var(--rust); font-weight: 600; letter-spacing: .1em; }
+  .card h3 { font-size: 20px; font-weight: 600; margin: 10px 0 12px; line-height: 1.3; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* Process */
+  .process { background: var(--paper); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; }
+  .step { border-top: 3px solid var(--navy); padding-top: 22px; }
+  .step:nth-child(2) { border-color: var(--gray); }
+  .step:nth-child(3) { border-color: var(--rust); }
+  .step:nth-child(4) { border-color: var(--rust-2); }
+  .step h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .step h3::before { counter-increment: step; content: "0" counter(step) "  "; color: var(--rust); }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* Safety */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .split p { color: var(--muted); margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags li { list-style: none; border: 1px solid var(--line); padding: 8px 14px; border-radius: 3px; font-size: 14px; background: #fff; }
+  .stat { display: flex; gap: 18px; align-items: baseline; margin: 8px 0 24px; }
+  .stat b { font-size: 56px; line-height: 1; color: var(--rust); font-weight: 600; }
+  .stat span { color: var(--muted); max-width: 260px; font-size: 15px; }
+
+  /* Public sector band */
+  .band { background: var(--rust); color: #fff; padding: 56px 0; }
+  .band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .band h2 { font-size: 26px; font-weight: 600; max-width: 640px; line-height: 1.3; }
+  .band p { color: #f3dcd3; margin-top: 8px; font-weight: 300; }
+  .band .btn-line { color: #fff; }
+  .band .btn-line:hover { color: var(--rust) !important; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .contact-item { border: 1px solid var(--line); padding: 28px; }
+  .contact-item h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  .contact-item a, .contact-item strong { font-size: 15.5px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .contact-item a:hover { color: var(--rust); }
+  .contact-item p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  /* Footer */
+  footer { background: var(--navy-2); color: #b7bbc5; padding: 56px 0 32px; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .foot img { height: 48px; width: auto; margin-bottom: 14px; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: #fff; }
+  .legal { border-top: 1px solid #3a4050; margin-top: 36px; padding-top: 20px; font-size: 13px; }
+
+  @media (max-width: 960px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; }
+    .hero-mark { display: none; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .menu-toggle { display: block; }
+    .nav ul { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 20px 24px 28px; gap: 18px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+    .nav ul.open { display: flex; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+    .hero .wrap { padding-top: 64px; padding-bottom: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="#inicio"><img src="img/logo.png" alt="SKALA Ingeniería y Construcción" width="800" height="284"></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#forma-de-trabajo">Forma de trabajo</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#contacto" class="btn btn-rust">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Talca · Región del Maule</div>
+        <h1>Construcción y remodelación para mandantes públicos y privados</h1>
+        <p class="lead">Somos una empresa constructora de Talca. Ejecutamos habilitaciones, remodelaciones, obra gruesa, terminaciones e instalaciones sanitarias, con presupuesto detallado por partida desde la primera visita.</p>
+        <div class="actions">
+          <a class="btn btn-rust" href="mailto:contacto@skalaconstrucciones.cl?subject=Solicitud%20de%20presupuesto">Solicitar presupuesto</a>
+          <a class="btn btn-line" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <span class="m1"></span><span class="m4"></span><span class="m2"></span><span class="m3"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Servicios</span>
+        <h2>Lo que ejecutamos</h2>
+        <p>Cada servicio se cotiza por partidas, con cantidades y unidades.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>Remodelación y habilitación de recintos</h3>
+          <p>Oficinas, laboratorios, salas de estudio, cafeterías, bodegas y baños. Demolición, redistribución de tabiques y entrega del recinto listo para uso.</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>Obra gruesa</h3>
+          <p>Excavaciones, fundaciones, enfierradura, moldaje, hormigonado, radier y albañilería.</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>Terminaciones</h3>
+          <p>Tabiquería, cielos, revestimientos, cerámica, carpintería y pintura.</p>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3>Instalaciones sanitarias</h3>
+          <p>Tubería de PVC y de HDPE con unión por electrofusión, cámaras de alcantarillado, válvulas y gabinetes de red húmeda.</p>
+        </article>
+        <article class="card">
+          <div class="num">05</div>
+          <h3>Obras exteriores y estructuras</h3>
+          <p>Cierres perimetrales, estacionamientos, estructuras metálicas con corte y soldadura, y barras de seguridad.</p>
+        </article>
+        <article class="card">
+          <div class="num">06</div>
+          <h3>Presupuestos y planos</h3>
+          <p>Cubicación, presupuestos con análisis de precios unitarios y planos en AutoCAD para anteproyectos y licitaciones.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="forma-de-trabajo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Forma de trabajo</span>
+        <h2>De la visita a la recepción</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Visita a terreno</h3>
+          <p>Revisamos el lugar con el mandante, medimos y tomamos fotos. Si hay planos o especificaciones técnicas, los estudiamos antes de cotizar.</p>
+        </div>
+        <div class="step">
+          <h3>Presupuesto por partidas</h3>
+          <p>Entregamos un presupuesto con cada partida, su cantidad, unidad y precio unitario. Así se sabe qué se paga y qué queda fuera.</p>
+        </div>
+        <div class="step">
+          <h3>Ejecución</h3>
+          <p>Avance registrado en libro de obra y estados de pago según lo ejecutado. El mandante o la ITO tienen acceso a la obra en todo momento.</p>
+        </div>
+        <div class="step">
+          <h3>Entrega</h3>
+          <p>Recorrido final, corrección de observaciones y recepción conforme.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="seguridad">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Seguridad en obra</span>
+        <h2 style="font-size: clamp(28px,3.4vw,38px); line-height:1.2; font-weight:600; margin-bottom:18px;">Cada faena tiene su procedimiento escrito</h2>
+        <p>Antes de empezar una faena, la cuadrilla recibe la charla del procedimiento que corresponde y firma el registro. Los procedimientos siguen la Ley 16.744 y el DS 44.</p>
+        <p>En la obra se exige el uso de los elementos de protección personal que indique cada procedimiento, y la instalación de faena considera los servicios higiénicos que pide el DS 594.</p>
+      </div>
+      <div>
+        <div class="stat"><b>27</b><span>procedimientos de trabajo seguro vigentes</span></div>
+        <ul class="tags">
+          <li>Hormigonado</li>
+          <li>Trabajos en altura</li>
+          <li>Andamios</li>
+          <li>Excavaciones</li>
+          <li>Maquinaria pesada</li>
+          <li>Maniobras e izaje</li>
+          <li>Corte y soldadura</li>
+          <li>Instalaciones eléctricas provisorias</li>
+          <li>Electrofusión HDPE</li>
+          <li>Descimbre de losa</li>
+          <li>Manejo manual de cargas</li>
+          <li>Manejo de residuos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <h2>Participamos en licitaciones y compras ágiles de Mercado Público</h2>
+        <p>Para consultas sobre una licitación o una cotización, escríbanos a licitaciones@skalaconstrucciones.cl.</p>
+      </div>
+      <a class="btn btn-line" href="mailto:licitaciones@skalaconstrucciones.cl">Escribir a licitaciones</a>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Contacto</span>
+        <h2>Conversemos su proyecto</h2>
+        <p>Cuéntenos qué necesita construir o remodelar y dónde. Respondemos con una fecha para la visita a terreno.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h3>Presupuestos y consultas</h3>
+          <a href="mailto:contacto@skalaconstrucciones.cl">contacto@skalaconstrucciones.cl</a>
+        </div>
+        <div class="contact-item">
+          <h3>Licitaciones</h3>
+          <a href="mailto:licitaciones@skalaconstrucciones.cl">licitaciones@skalaconstrucciones.cl</a>
+        </div>
+        <div class="contact-item">
+          <h3>Ubicación</h3>
+          <strong>Talca, Región del Maule</strong>
+          <p>Ejecutamos obras en Talca y el resto de la región.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="img/logo-blanco.png" alt="SKALA Ingeniería y Construcción" width="800" height="284">
+        <div>Talca, Región del Maule</div>
+      </div>
+      <div>
+        <div><a href="mailto:contacto@skalaconstrucciones.cl">contacto@skalaconstrucciones.cl</a></div>
+        <div><a href="mailto:licitaciones@skalaconstrucciones.cl">licitaciones@skalaconstrucciones.cl</a></div>
+        <div><a href="mailto:administracion@skalaconstrucciones.cl">administracion@skalaconstrucciones.cl</a></div>
+      </div>
+    </div>
+    <div class="legal">Ingeniería y Construcción Skala SpA · RUT 78.497.325-5 · © <span id="y">2026</span></div>
+  </div>
+</footer>
+
+<script>
+  const t = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
+  t.addEventListener('click', () => { const o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => m.classList.remove('open')));
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
